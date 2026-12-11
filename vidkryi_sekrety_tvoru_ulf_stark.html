@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Відкрий секрети твору — Ульф Старк</title>
+<style>
+:root{--blue:#1d5f91;--sky:#eaf4fb;--gold:#e7b94e;--ink:#203447;--muted:#65788a;--green:#21834b;--red:#b94a48}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#eef6fb,#fff9e9);font-family:Arial,Helvetica,sans-serif;color:var(--ink);min-height:100vh;padding:24px 14px}
+.wrap{max-width:820px;margin:auto}
+header{text-align:center;padding:10px 10px 18px}
+.kicker{display:inline-block;background:#dcecf7;color:var(--blue);font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:8px 13px;border-radius:30px}
+h1{font-family:Georgia,serif;font-size:clamp(2rem,5vw,3rem);line-height:1.08;margin:16px 0 8px;color:#194e76}
+.subtitle{color:var(--muted);font-size:1.05rem}
+.card{background:#fff;border:1px solid #dce7ee;border-radius:22px;padding:clamp(18px,4vw,32px);box-shadow:0 12px 34px #25445a12}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.pill{font-size:.82rem;font-weight:700;padding:8px 12px;border-radius:30px;background:#f1f5f8;color:#456174}
+.progress{display:flex;gap:6px;margin:14px 0 26px}
+.segment{height:7px;flex:1;border-radius:9px;background:#e6edf2}
+.segment.done{background:var(--gold)}
+h2{font-size:clamp(1.2rem,3vw,1.65rem);line-height:1.35;margin:0 0 18px}
+.hint{color:var(--muted);font-size:.93rem;margin-bottom:12px}
+.options{display:grid;gap:10px}
+.option{width:100%;text-align:left;border:1.5px solid #dce6ed;background:#fff;border-radius:14px;padding:15px 16px;font-size:1rem;line-height:1.4;color:var(--ink);cursor:pointer;transition:.15s}
+.option:hover:not(:disabled){border-color:#75a8c9;background:#f5faff}
+.option:disabled{cursor:default;opacity:1}
+.option.correct{border-color:var(--green);background:#edf8f0}
+.option.wrong{border-color:var(--red);background:#fff1ef}
+.feedback{margin-top:18px;border-radius:14px;padding:15px 16px;line-height:1.5;background:#f3f6f8}
+.feedback.good{background:#edf8f0}
+.feedback.bad{background:#fff5e8}
+.feedback strong{display:block;margin-bottom:5px}
+.actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+button.primary,button.secondary{border:0;border-radius:12px;padding:13px 19px;font-size:1rem;font-weight:700;cursor:pointer}
+.primary{background:var(--blue);color:#fff}
+.primary:hover{background:#164d77}
+.secondary{background:#edf2f6;color:#36536a}
+.primary:focus,.secondary:focus,.option:focus{outline:3px solid #f0cd72;outline-offset:2px}
+.result{text-align:center;padding:12px 4px}
+.trophy{font-size:3.2rem}
+.score{font-size:3rem;color:var(--green);font-weight:800;margin:10px}
+.result p{line-height:1.55;color:var(--muted)}
+footer{text-align:center;color:#748697;font-size:.82rem;padding:18px 8px}
+@media(max-width:520px){body{padding:12px 9px}.card{border-radius:17px}.actions button{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">Літературна гра · 6 клас</div>
+  <h1>Відкрий секрети твору</h1>
+  <div class="subtitle">Ульф Старк · «Чи вмієш ти свистати, Юганно?»</div>
+</header>
+<main class="card" id="game" aria-live="polite"></main>
+<footer>Читай уважно, міркуй і відкривай секрети літературного твору!</footer>
+</div>
+<script>
+const questions = [
+ {q:"Чому Берра мріяв мати дідуся?",a:["Щоб той купував йому подарунки","Щоб мати близьку людину, з якою можна спілкуватися й проводити час","Щоб разом виконувати домашні завдання"],c:1,e:"Беррі бракувало дідуся — близької старшої людини, з якою можна ділитися думками, радістю та пригодами."},
+ {q:"Де хлопчики познайомилися з Нільсом?",a:["У школі","У парку","У будинку для літніх людей"],c:2,e:"Берра й Ульф зустріли Нільса в будинку для літніх людей. Так почалася їхня незвичайна дружба."},
+ {q:"Що об'єднало Нільса та хлопчиків?",a:["Щирість, взаємна увага й бажання бути разом","Спільне захоплення футболом","Навчання в одній школі"],c:0,e:"Їх зблизили доброта, довіра, спільні пригоди та щире бажання дарувати одне одному радість."},
+ {q:"Який символ пов'язаний зі спогадами Нільса про дружину Юганну?",a:["Червона троянда","Шовкова хустинка та мелодія пісні","Старий годинник"],c:1,e:"Хустинка та мелодія нагадують Нільсові про кохану дружину й зберігають пам'ять про неї."},
+ {q:"Що символізує повітряний змій у творі?",a:["Страх перед невідомим","Самотність і розлуку","Радість спільної творчості, дитинство та зв'язок поколінь"],c:2,e:"Повітряний змій стає символом спільної радості, творчості й особливого зв'язку між героями."},
+ {q:"Яка головна думка повісті?",a:["Людина може подолати самотність завдяки любові, доброті й увазі","Діти мають слухатися дорослих за будь-яких обставин","Найважливіше в житті — матеріальні подарунки"],c:0,e:"Твір нагадує: справжня близькість народжується з любові, турботи, довіри та щирої уваги."}
+];
+let current=0,score=0,chosen=null;
+const game=document.getElementById('game');
+function render(){
+ const q=questions[current];
+ game.innerHTML=`
+  <div class="topline"><span class="pill">Завдання ${current+1} із ${questions.length}</span><span class="pill">Правильних відповідей: ${score}</span></div>
+  <div class="progress">${questions.map((_,i)=>`<span class="segment ${i<=current?'done':''}"></span>`).join('')}</div>
+  <h2>${q.q}</h2><div class="hint">Обери одну правильну відповідь:</div>
+  <div class="options">${q.a.map((a,i)=>`<button class="option" data-i="${i}" ${chosen!==null?'disabled':''}>${String.fromCharCode(65+i)}. ${a}</button>`).join('')}</div>
+  <div id="feedback"></div><div class="actions" id="actions"></div>`;
+ game.querySelectorAll('.option').forEach(btn=>btn.addEventListener('click',()=>choose(Number(btn.dataset.i))));
+ if(chosen!==null) showFeedback();
+}
+function choose(i){if(chosen!==null)return;chosen=i;if(i===questions[current].c)score++;render();}
+function showFeedback(){
+ const q=questions[current],correct=chosen===q.c;
+ game.querySelectorAll('.option').forEach((btn,i)=>{
+  if(i===q.c)btn.classList.add('correct');
+  else if(i===chosen)btn.classList.add('wrong');
+ });
+ const fb=document.getElementById('feedback');
+ fb.className='feedback '+(correct?'good':'bad');
+ fb.innerHTML=`<strong>${correct?'✓ Правильно! Чудова відповідь!':'Не зовсім правильно. Запам’ятай пояснення:'}</strong>${q.e}`;
+ document.getElementById('actions').innerHTML=`<button class="primary" id="next">${current===questions.length-1?'Побачити результат':'Наступне завдання'} →</button>`;
+ document.getElementById('next').addEventListener('click',next);
+}
+function next(){if(current===questions.length-1){finish();return;}current++;chosen=null;render();}
+function finish(){
+ let title=score===6?'Блискуче! Ти справжній знавець твору!':score>=4?'Чудовий результат! Ти добре знаєш повість!':score>=2?'Непогано! Варто ще раз пригадати деякі епізоди.':'Не засмучуйся! Перечитай твір і спробуй знову.';
+ game.innerHTML=`<div class="result"><div class="trophy">🏆</div><h2>Гру завершено!</h2><div class="score">${score} / ${questions.length}</div><h2>${title}</h2><p>Кожна правильна відповідь — ще один відкритий секрет повісті!</p><button class="primary" id="again">↻ Пройти гру ще раз</button></div>`;
+ document.getElementById('again').addEventListener('click',restart);
+}
+function restart(){current=0;score=0;chosen=null;render();}
+render();
+</script>
+</body>
+</html>
